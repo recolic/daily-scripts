@@ -1,5 +1,12 @@
 #!/usr/bin/env bash
 # GPT 5.5
+# use with sieve
+#  # rule:[bankstatement]
+#  if header :contains "subject" ["Your credit card statement is available", "Your Venture X Card statement is ready", "Your statement for credit card account", "Your automatic payment is scheduled for"]
+#  {
+#      fileinto "bankstatement";
+#      stop;
+#  }
 set -euo pipefail
 
 cd -- "$(dirname -- "$0")"
@@ -12,7 +19,7 @@ download_matches() {
     local mailbox="$1" subject="$2" kind="$3" id rest file
     while IFS=$'\t' read -r id rest; do
         [[ "$id" =~ ^[0-9]+$ ]] || continue
-        file="$tmp/$kind-$id"
+        file="$tmp/$kind-$mailbox-$id"
         python imap-list-recent.py --password "$password" --mailbox "$mailbox" \
             --download "$id" imap.recolic.net root@recolic.net > "$file"
         files+=("$kind" "$file")
@@ -20,10 +27,11 @@ download_matches() {
         --mailbox "$mailbox" --contains "$subject" imap.recolic.net root@recolic.net)
 }
 
-download_matches Junk 'Your credit card statement is available' boa
-download_matches Junk 'Your Venture X Card statement is ready' c1
-download_matches INBOX 'Your statement for credit card account' wf
-download_matches INBOX 'Your automatic payment is scheduled for' bilt
+# not INBOX
+download_matches bankstatement 'Your credit card statement is available' boa
+download_matches bankstatement 'Your Venture X Card statement is ready' c1
+download_matches bankstatement 'Your statement for credit card account' wf
+download_matches bankstatement 'Your automatic payment is scheduled for' bilt
 
 python - "${files[@]}" <<'PY'
 import html
