@@ -47,7 +47,7 @@ lc_login () {
         echo _:1 | bash utils/unlock_keyrings
         # nohup fcitx5 &
     fi
-    mkdir /tmp/.lc_login_run_once.flag || return 0
+
     lc_bgrun /dev/null fish utils/tg-backend-autokill.fish
     lc_bgrun /dev/null python files/mybin/lib/GetIdleTime-daemon.py
     lc_bgrun /dev/null python files/genpasswd_api_server.py
