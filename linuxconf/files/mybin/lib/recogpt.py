@@ -75,7 +75,7 @@ all_impl = {
     ),
 }
 # default_impl used by telegram-userbot-frame, update secret in hms.sh
-default_impl = 'sol'
+default_impl = 'grok'
 
 def impl_list():
     return list(all_impl.keys())
