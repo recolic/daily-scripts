@@ -81,7 +81,7 @@ else
         #if which wlfreerdp
         #    set rdp wlfreerdp
         #else
-            set -q rdp ; or set rdp xfreerdp
+            set -q rdp ; or set rdp xfreerdp3
             set h (math $h-50)
             # clipboard doesnt work in wlfreerdp3 sdl-freerdp3
             #end
